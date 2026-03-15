@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hermes Virtuoso — AI Rhythm Section</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">♪</div>
+    <div>
+      <h1>HERMES <span>VIRTUOSO</span></h1>
+      <div class="logo-sub">AI Rhythm Section Generator</div>
+    </div>
+  </div>
+  <div class="header-status">v1.0 — CrocellKit + FluidSynth</div>
+</header>
+
+<main>
+
+  <!-- LEFT PANEL: Song Configuration -->
+  <div class="panel">
+    <div class="panel-header">
+      <h2>Song Configuration</h2>
+      <span class="badge">Step 1</span>
+    </div>
+    <div class="panel-body">
+
+      <!-- Genre Selection -->
+      <div class="form-group">
+        <label>Genre / Style</label>
+        <div class="genre-grid">
+          <button class="genre-btn" data-genre="soul_rnb" onclick="selectGenre('soul_rnb')">Soul / R&B</button>
+          <button class="genre-btn" data-genre="pop_rock" onclick="selectGenre('pop_rock')">Pop / Rock</button>
+          <button class="genre-btn" data-genre="blues" onclick="selectGenre('blues')">Blues</button>
+          <button class="genre-btn" data-genre="funk" onclick="selectGenre('funk')">Funk</button>
+          <button class="genre-btn" data-genre="jazz" onclick="selectGenre('jazz')">Jazz</button>
+          <button class="genre-btn" data-genre="gospel" onclick="selectGenre('gospel')">Gospel</button>
+          <button class="genre-btn" data-genre="reggae" onclick="selectGenre('reggae')">Reggae</button>
+          <button class="genre-btn" data-genre="country" onclick="selectGenre('country')">Country</button>
+        </div>
+        <div class="genre-desc" id="genreDesc"></div>
+      </div>
+
+      <!-- BPM + Key + Time Sig -->
+      <div class="form-row-3">
+        <div class="form-group">
+          <label>Key</label>
+          <select id="key">
+            <option value="C">C Major</option>
+            <option value="Cm">C Minor</option>
+            <option value="D">D Major</option>
+            <option value="Dm" selected>D Minor</option>
+            <option value="E">E Major</option>
+            <option value="Em">E Minor</option>
+            <option value="F">F Major</option>
+            <option value="Fm">F Minor</option>
+            <option value="G">G Major</option>
+            <option value="Gm">G Minor</option>
+            <option value="A">A Major</option>
+            <option value="Am">A Minor</option>
+            <option value="Bb">Bb Major</option>
+            <option value="Eb">Eb Major</option>
+            <option value="Ab">Ab Major</option>
+            <option value="F#">F# Major</option>
+            <option value="F#m">F# Minor</option>
+            <option value="C#m">C# Minor</option>
+            <option value="Bbm">Bb Minor</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Time Signature</label>
+          <select id="timeSig">
+            <option value="4/4" selected>4/4</option>
+            <option value="3/4">3/4</option>
+            <option value="6/8">6/8</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Keys Sound</label>
+          <select id="keysSound">
+            <option value="rhodes">Rhodes</option>
+            <option value="acoustic_piano">Acoustic Piano</option>
+            <option value="organ">Organ</option>
+            <option value="clavinet">Clavinet</option>
+            <option value="electric_piano">Electric Piano</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- BPM Slider -->
+      <div class="form-group">
+        <label>Tempo</label>
+        <div class="range-row">
+          <input type="range" id="bpm" min="50" max="200" value="88" />
+          <span class="range-val" id="bpmVal">88</span>
+          <span class="range-val" style="color:var(--text-dim)">BPM</span>
+        </div>
+      </div>
+
+      <!-- Shuffle Toggle + Complexity -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Feel</label>
+          <select id="shuffle">
+            <option value="false" selected>Straight</option>
+            <option value="true">Shuffle</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Complexity</label>
+          <div class="range-row">
+            <input type="range" id="complexity" min="0" max="100" value="50" />
+            <span class="range-val" id="complexityVal">50</span>
+          </div>
+        </div>
+      </div>
+      <div class="genre-desc active" id="complexityDesc" style="border-left-color:var(--cyan); margin-top:-8px;">
+        Intermediate — standard groove, simple fills, some ghost notes
+      </div>
+
+      <!-- Chord Progression -->
+      <div class="form-group">
+        <label>Chord Progression (per bar)</label>
+        <input type="text" id="chords" value="Dm - Gm - Bb - A7" placeholder="e.g. Am - F - C - G" />
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL: Structure + Generate -->
+  <div class="panel">
+    <div class="panel-header">
+      <h2>Song Structure</h2>
+      <span class="badge">Step 2</span>
+    </div>
+    <div class="panel-body">
+
+      <div id="structureContainer">
+        <!-- Filled by JS -->
+      </div>
+
+      <button class="add-section-btn" onclick="addStructureRow()">+ Add Section</button>
+
+      <div style="margin-top: 24px;">
+        <button class="generate-btn" id="generateBtn" onclick="generateTrack()">
+          ▶  GENERATE TRACK
+        </button>
+
+        <div class="progress-container" id="progressContainer">
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" id="progressBar"></div>
+          </div>
+          <div class="progress-text" id="progressText">Preparing...</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BOTTOM PANEL: Player -->
+  <div class="panel player-panel">
+    <div class="panel-header">
+      <h2>Output</h2>
+      <span class="badge">Step 3</span>
+    </div>
+    <div class="panel-body">
+      <div class="player-section" id="playerSection">
+
+        <div class="song-info">
+          <div class="info-card">
+            <div class="value" id="infoKey">—</div>
+            <div class="label">Key</div>
+          </div>
+          <div class="info-card">
+            <div class="value" id="infoBpm">—</div>
+            <div class="label">BPM</div>
+          </div>
+          <div class="info-card">
+            <div class="value" id="infoBars">—</div>
+            <div class="label">Bars</div>
+          </div>
+          <div class="info-card">
+            <div class="value" id="infoDuration">—</div>
+            <div class="label">Duration</div>
+          </div>
+        </div>
+
+        <div id="stemContainer">
+          <!-- Filled by JS after generation -->
+        </div>
+
+      </div>
+
+      <div id="emptyState" style="text-align:center; padding:40px; color:var(--text-dim);">
+        <div style="font-size:32px; margin-bottom:12px;">🎵</div>
+        <div>Configure your song and hit Generate</div>
+        <div style="font-size:12px; margin-top:4px;">Your AI rhythm section will appear here</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  HERMES VIRTUOSO — Built by <a href="#">Nous Research</a> — Powered by CrocellKit &amp; FluidSynth
+</footer>
+
+<script src="/static/js/app.js"></script>
+
+</body>
+</html>

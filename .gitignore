@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+venv312/
+
+# Sessions & output
+sessions/
+segments/
+*.wav
+*.mp3
+*.mp4
+*.png
+*.log
+
+# REAPER
+*.rpp-bak
+*.reapeaks
+Media/
+
+# Backups
+Backups/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Test outputs
+test_*.png
+
+# Local REAPER files
+*.rpp
+*.lua
+launch_reaper.sh
